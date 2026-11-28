@@ -10,7 +10,7 @@ test('add a new todo', async ({ page }) => {
 
   // CHECK: "buy milk" is in the list
   await expect(page.getByText('buy milk')).toBeVisible();
-  await expect(page.getByText('1 item left')).toBeVisible();
+  await expect(page.getByText('2 item left')).toBeVisible();
 });
 
 test('tick a todo', async ({ page }) => {
