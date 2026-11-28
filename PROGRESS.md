@@ -79,6 +79,14 @@ _Add anything that didn't fully click, with the lesson number._
 - ✅ **Wrote first test** `playwright/tests/todo.spec.ts` → "add a new todo": goto → fill → press Enter → expect "buy milk" visible
 - ✅ Added own check: counter shows "1 item left" — test passes
 - The 4 patterns: goto / fill / press / expect(getByText).toBeVisible()
+- Made the counter check fail on purpose ('2 item left') → ✗ after ~5s → fixed back → ✅
+
+### Session 3 — 2026-11-27 (short, feeling unwell)
+- Learned how the whole run works: VS Code (write) → terminal command → Node.js runs Playwright → config → finds *.spec.ts → opens browser → runs each line → ✅/✗
+- Learned: locator = how Playwright finds something; action (.click/.fill/.press) = what it does with it
+- Tested a locator in UI mode's Locator box (`getByRole('checkbox', { name: 'Toggle Todo' })` lit up the circle); preview shows the page at the selected step
+- ✅ **Test #2 "tick a todo"** passes: add buy milk → click circle → "0 items left" + "Clear completed" visible
+- **Next:** set up Git + push to GitHub (first portfolio commit); then Lesson 2 (locators) and filter tests
 
 ## Quiz & challenge log
 
