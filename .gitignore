@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# WebdriverIO / Appium output
+allure-results/
+allure-report/
+logs/
+*.log
+
+# Maestro output
+.maestro/
+maestro-report/
+
+# App binaries (download, don't commit)
+*.apk
+*.aab
+*.ipa
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
