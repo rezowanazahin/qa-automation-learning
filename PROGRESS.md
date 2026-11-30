@@ -60,7 +60,8 @@ _Add anything that didn't fully click, with the lesson number._
 
 - L0 quiz skipped (Node pinning, auth-state secrets, APKs, Conventional Commits) — answer before L2
 - Bun as a runtime — benchmark vs Node in L11
-- S2: `test-ideas.md` section 2 repeats section 1 with a new name. Rewrite it as buy milk (done) + buy bread (not done) so All / Active / Completed each show something different. **Start next session here.**
+- `page`, locators and `.not` — use the cheat sheet; memory is affected by illness, so start each session with a short warm-up quiz
+- Copy-paste in VS Code: pasting over highlighted text replaces it → press **Ctrl + End** before pasting at the end of a file
 
 ## Session log
 
@@ -93,6 +94,15 @@ _Add anything that didn't fully click, with the lesson number._
 - First commit `372eb39` — feat(playwright): set up project and add first todo tests
 - ✅ **Project is on GitHub:** https://github.com/rezowanazahin/qa-automation-learning
 - Learned: Git = save points on your computer; GitHub = online copy + portfolio; status → add → commit → push
+- Learned: Git commands from the main folder, tests from `playwright/`; check `git status` before `git add`; what a smoke test is
+- Wrote a QA-focused CV (Claude Doc) for junior / remote QA roles
+
+### Session 5 — 2026-11-29 / 2026-11-30
+- ✅ **Test #3 "Active filter shows only todos not done"** — first `.not.toBeVisible()` check; clicked a filter with `getByRole('link', { name: 'Active' })`
+- ✅ **Test #4 "Completed filter shows only done todos"** — mirror of Active: shows buy milk, hides buy bread
+- Learned: set up data in an order that keeps locators unique (tick buy milk before adding buy bread); similar-looking tests can check opposite things
+- **All 4 tests in `todo.spec.ts` pass**
+- **Next:** commit + push; then Lesson 2 (locators in depth) or remove repetition with `beforeEach`
 
 ## Quiz & challenge log
 
