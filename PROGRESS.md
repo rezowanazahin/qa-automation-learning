@@ -88,6 +88,12 @@ _Add anything that didn't fully click, with the lesson number._
 - ✅ **Test #2 "tick a todo"** passes: add buy milk → click circle → "0 items left" + "Clear completed" visible
 - **Next:** set up Git + push to GitHub (first portfolio commit); then Lesson 2 (locators) and filter tests
 
+### Session 4 — 2026-11-28
+- Git identity set (Rezowana Zahin), `git init -b main`, checked `.gitignore` worked (no node_modules / reports)
+- First commit `372eb39` — feat(playwright): set up project and add first todo tests
+- ✅ **Project is on GitHub:** https://github.com/rezowanazahin/qa-automation-learning
+- Learned: Git = save points on your computer; GitHub = online copy + portfolio; status → add → commit → push
+
 ## Quiz & challenge log
 
 | Lesson | Result | Notes |
