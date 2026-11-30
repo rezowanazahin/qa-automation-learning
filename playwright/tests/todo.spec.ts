@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 
-test('add a new todo', async ({ page }) => {
-  // OPEN: go to the Todo app
+// Runs before EVERY test: open the Todo app
+test.beforeEach(async ({ page }) => {
   await page.goto('https://demo.playwright.dev/todomvc');
+});
 
+test('add a new todo', async ({ page }) => {
   // DO: type "buy milk" in the box and press Enter
   await page.getByPlaceholder('What needs to be done?').fill('buy milk');
   await page.getByPlaceholder('What needs to be done?').press('Enter');
@@ -14,9 +16,6 @@ test('add a new todo', async ({ page }) => {
 });
 
 test('tick a todo', async ({ page }) => {
-  // OPEN
-  await page.goto('https://demo.playwright.dev/todomvc');
-
   // DO: add "buy milk"
   await page.getByPlaceholder('What needs to be done?').fill('buy milk');
   await page.getByPlaceholder('What needs to be done?').press('Enter');
@@ -29,11 +28,7 @@ test('tick a todo', async ({ page }) => {
   await expect(page.getByText('Clear completed')).toBeVisible();
 });
 
-
 test('Completed filter shows only done todos', async ({ page }) => {
-  // OPEN
-  await page.goto('https://demo.playwright.dev/todomvc');
-
   // SET UP: add "buy milk" and tick it (done)
   await page.getByPlaceholder('What needs to be done?').fill('buy milk');
   await page.getByPlaceholder('What needs to be done?').press('Enter');
@@ -52,9 +47,6 @@ test('Completed filter shows only done todos', async ({ page }) => {
 });
 
 test('Active filter shows only todos not done', async ({ page }) => {
-  // OPEN
-  await page.goto('https://demo.playwright.dev/todomvc');
-
   // SET UP: add "buy milk" and tick it (done)
   await page.getByPlaceholder('What needs to be done?').fill('buy milk');
   await page.getByPlaceholder('What needs to be done?').press('Enter');
