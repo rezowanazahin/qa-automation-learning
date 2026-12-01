@@ -104,7 +104,13 @@ _Add anything that didn't fully click, with the lesson number._
 - **All 4 tests in `todo.spec.ts` pass**; committed and pushed on her own (`8300a91`, `93e483f`)
 - ✅ **Refactored with `test.beforeEach`**: `page.goto` written once, runs before every test; all 4 still pass
 - Learned: DRY (Don't Repeat Yourself); refactoring = cleaner code, same behaviour; Ctrl + A then paste replaces the whole file on purpose
-- **Next:** Lesson 2 — locators in depth (getByRole, getByTestId, filtering when there are several matches)
+- Added `docs/cheat-sheet.md` (folders, commands, Git routine, Playwright and QA words) — pushed `37a8af5`
+
+### Session 6 — 2026-11-30 / 2026-12-01 — Lesson 2: several matches
+- Wrote test #5 "tick only buy bread when there are two todos"; saw **strict mode violation: resolved to 2 elements** (failed fast, ~78ms, because it found too many, not too few)
+- ✅ Fixed with chaining: `getByRole('listitem').filter({ hasText: 'buy bread' }).getByRole('checkbox', …)` → passes, the right todo is ticked
+- Learned: a locator must match exactly one thing; read the Errors tab; narrow down step by step (chaining)
+- **Next:** make the check prove *which* todo was ticked (`toBeChecked`), then commit
 
 ## Quiz & challenge log
 

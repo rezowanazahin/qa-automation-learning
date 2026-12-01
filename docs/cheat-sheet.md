@@ -54,6 +54,10 @@ Pushed? `git status` says `up to date with 'origin/main'` and `working tree clea
 | Action | What it **does** with it (`.click()`, `.fill()`, `.press()`) |
 | `expect` | A **check**: `toBeVisible()`, `.not.toBeVisible()` |
 | `test.beforeEach` | Setup that runs before every test in the file |
+| `toBeChecked()` | Check a checkbox is ticked (`.not.toBeChecked()` = not ticked) |
+| `.filter({ hasText: '…' })` | Keep only the matches that contain this text |
+| strict mode violation: resolved to 2 elements | The locator found 2 things but must find 1 → make it more specific with `.filter` |
+| All tests in a file fail at once | Look for broken code in the file (e.g. lines outside a test) |
 
 ## The patterns
 
@@ -65,6 +69,10 @@ await page.getByRole('link', { name: 'NAME' }).click();         // click a link
 await page.getByRole('checkbox', { name: 'NAME' }).click();     // click a checkbox
 await expect(page.getByText('TEXT')).toBeVisible();             // check: shown
 await expect(page.getByText('TEXT')).not.toBeVisible();         // check: hidden
+
+// one row among many: find the row with the text, then the thing inside it
+await page.getByRole('listitem').filter({ hasText: 'TEXT' }).getByRole('checkbox').click();
+await expect(page.getByRole('listitem').filter({ hasText: 'TEXT' }).getByRole('checkbox')).toBeChecked();
 ```
 
 Every action = **find something (locator) + do something (action)**.
@@ -81,6 +89,13 @@ Every action = **find something (locator) + do something (action)**.
 | Flaky test | Passes sometimes, fails sometimes, without any change |
 | Test data | The data a test uses. Choose it so each check can fail (one done + one not done) |
 | Refactoring | Making code cleaner without changing what it does |
+| E2E (end-to-end) test | Tests the whole app the way a user does: open → type → click → check |
+| Unit test | Tests one small piece of code on its own |
+| CI (Continuous Integration) | A computer runs all the tests automatically on every push |
+| CD (Continuous Delivery) | If tests pass, the new version is sent to users automatically |
+| GitHub Actions | GitHub's tool for CI. Workflows live in `.github/workflows/` |
+| `.ts` file (`todo.spec.ts`) | TypeScript code: **what** to do and check (the tests) |
+| `.yml` file (`playwright.yml`) | YAML instructions: **when and how** GitHub runs the tests |
 
 ## VS Code tips
 
