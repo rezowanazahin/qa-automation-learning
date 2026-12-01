@@ -63,3 +63,21 @@ test('Active filter shows only todos not done', async ({ page }) => {
   await expect(page.getByText('buy bread')).toBeVisible();
   await expect(page.getByText('buy milk')).not.toBeVisible();
 });
+
+
+test('tick only buy bread when there are two todos', async ({ page }) => {
+  // SET UP: add two todos (neither is done)
+  await page.getByPlaceholder('What needs to be done?').fill('buy milk');
+  await page.getByPlaceholder('What needs to be done?').press('Enter');
+  await page.getByPlaceholder('What needs to be done?').fill('buy bread');
+  await page.getByPlaceholder('What needs to be done?').press('Enter');
+
+  // DO: tick a circle... but which one?
+  await page.getByRole('listitem').filter({ hasText: 'buy bread' }).getByRole('checkbox', { name: 'Toggle Todo' }).click();
+  // CHECK
+  await expect(page.getByText('1 item left')).toBeVisible();
+
+    await expect(page.getByRole('listitem').filter({ hasText: 'buy bread' }).getByRole('checkbox')).toBeChecked();
+  await expect(page.getByRole('listitem').filter({ hasText: 'buy milk' }).getByRole('checkbox')).not.toBeChecked();
+});
+

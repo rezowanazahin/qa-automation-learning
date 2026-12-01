@@ -101,8 +101,10 @@ _Add anything that didn't fully click, with the lesson number._
 - ✅ **Test #3 "Active filter shows only todos not done"** — first `.not.toBeVisible()` check; clicked a filter with `getByRole('link', { name: 'Active' })`
 - ✅ **Test #4 "Completed filter shows only done todos"** — mirror of Active: shows buy milk, hides buy bread
 - Learned: set up data in an order that keeps locators unique (tick buy milk before adding buy bread); similar-looking tests can check opposite things
-- **All 4 tests in `todo.spec.ts` pass**
-- **Next:** commit + push; then Lesson 2 (locators in depth) or remove repetition with `beforeEach`
+- **All 4 tests in `todo.spec.ts` pass**; committed and pushed on her own (`8300a91`, `93e483f`)
+- ✅ **Refactored with `test.beforeEach`**: `page.goto` written once, runs before every test; all 4 still pass
+- Learned: DRY (Don't Repeat Yourself); refactoring = cleaner code, same behaviour; Ctrl + A then paste replaces the whole file on purpose
+- **Next:** Lesson 2 — locators in depth (getByRole, getByTestId, filtering when there are several matches)
 
 ## Quiz & challenge log
 
