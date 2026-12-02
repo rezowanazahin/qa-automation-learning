@@ -110,7 +110,24 @@ _Add anything that didn't fully click, with the lesson number._
 - Wrote test #5 "tick only buy bread when there are two todos"; saw **strict mode violation: resolved to 2 elements** (failed fast, ~78ms, because it found too many, not too few)
 - ✅ Fixed with chaining: `getByRole('listitem').filter({ hasText: 'buy bread' }).getByRole('checkbox', …)` → passes, the right todo is ticked
 - Learned: a locator must match exactly one thing; read the Errors tab; narrow down step by step (chaining)
-- **Next:** make the check prove *which* todo was ticked (`toBeChecked`), then commit
+- ✅ Made test #5 stronger with `toBeChecked()` / `.not.toBeChecked()` — a passing test isn't always a good test: "if the app were broken, would this notice?" (`9ac76ee`)
+- Learned: if every test in a file fails at once, look for broken code (lines pasted outside a test)
+
+### Session 7 — 2026-12-01 — CI with GitHub Actions
+- Learned: E2E vs unit tests; CI (run tests automatically on every push) vs CD (ship automatically when tests pass); YAML
+- ✅ Created `.github/workflows/playwright.yml` (runs `npm ci`, installs browsers, `npx playwright test` in `playwright/`, uploads the HTML report)
+- ✅ **First CI run passed** — Playwright Tests #1, commit `56f55a8`, 1m 13s, report saved as an artifact
+- Note: GitHub shows a "Node.js 20 is deprecated" warning about an action's own runtime — not our tests; revisit action versions later
+- Learned: `.ts` = what to test, `.yml` = when/how GitHub runs it; local runs stay local, **`git push` triggers CI**; still run tests locally while writing them
+
+### Session 8 — 2026-12-01 / 2026-12-02 — Lesson 6: Page Object Model
+- ✅ Added `playwright/pages/todo-page.ts` (`TodoPage`: `goto`, `addTodo`, `todoItem`, `toggleTodo`, `filterBy`)
+- ✅ Rewrote all 5 tests to use `todoPage` (created in `beforeEach`) — shorter, read like sentences, same checks (`9af4ccd`)
+- Learned: page object = saved actions for one page ("speed dial" / "waiter"); fix a changed page in one place; naming: `TodoPage` (class), `todoPage` (object), `todo-page.ts` (file)
+- ✅ CI: 3 runs, all green (#1 `56f55a8`, #2 `234fba8`, #3 `9af4ccd`)
+- ✅ **Test #6 "All filter shows every todo"** with the page object — all 3 filters now covered; CI run #4 green (`9420d69`)
+- Learned: a test can't be inside another test — error `Playwright Test did not expect test() to be called here` with file:line (`todo.spec.ts:60`) shows where to look
+- **Next:** status badge in README; CV (add CI/CD + POM) and start applying; Lesson 4/7 (debugging with traces, login)
 
 ## Quiz & challenge log
 
