@@ -56,3 +56,17 @@ test('tick only buy bread when there are two todos', async ({ page }) => {
   await expect(todoPage.todoItem('buy bread').getByRole('checkbox')).toBeChecked();
   await expect(todoPage.todoItem('buy milk').getByRole('checkbox')).not.toBeChecked();
 });
+
+test('All filter shows every todo', async ({ page }) => {
+  // SET UP: buy milk (done) and buy bread (not done)
+  await todoPage.addTodo('buy milk');
+  await todoPage.toggleTodo('buy milk');
+  await todoPage.addTodo('buy bread');
+
+  // DO: click the All filter
+  await todoPage.filterBy('All');
+
+  // CHECK: both todos are shown
+  await expect(page.getByText('buy milk')).toBeVisible();
+  await expect(page.getByText('buy bread')).toBeVisible();
+});
