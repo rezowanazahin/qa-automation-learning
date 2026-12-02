@@ -127,7 +127,9 @@ _Add anything that didn't fully click, with the lesson number._
 - ✅ CI: 3 runs, all green (#1 `56f55a8`, #2 `234fba8`, #3 `9af4ccd`)
 - ✅ **Test #6 "All filter shows every todo"** with the page object — all 3 filters now covered; CI run #4 green (`9420d69`)
 - Learned: a test can't be inside another test — error `Playwright Test did not expect test() to be called here` with file:line (`todo.spec.ts:60`) shows where to look
-- **Next:** status badge in README; CV (add CI/CD + POM) and start applying; Lesson 4/7 (debugging with traces, login)
+- ✅ CI badge + "what's done so far" section in README (`403604d`). Lesson: VS Code can save an old copy over a newer file → check `git status` lists the files you expect before committing
+- **Career decision (2026-12-02):** QA automation as the main path (faster route to a job, already halfway) **plus a small AI project alongside**, building on the YOLOv8 thesis — AI testing / model evaluation is the bridge between the two
+- **Next:** CV (add CI/CD + Page Object Model) and start applying; then Lesson 4/7 (debugging with traces, login)
 
 ## Quiz & challenge log
 
