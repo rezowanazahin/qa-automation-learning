@@ -43,6 +43,18 @@ Pushed? `git status` says `up to date with 'origin/main'` and `working tree clea
 | `refactor` | Cleaner code, same behaviour |
 | `docs` | Notes, README, progress |
 
+## The tools
+
+| Tool | Role |
+|---|---|
+| TypeScript (`.ts`) | The **language** the tests are written in |
+| VS Code | Where you **write** the code |
+| Node.js | **Runs** the code (like a DVD player plays a DVD) |
+| npm / npx | npm **installs** packages, npx **runs** them |
+| Playwright | Controls the **browser** |
+| Git | Saves **snapshots** of the project on your computer |
+| GitHub | Stores the project **online** and runs CI |
+
 ## Playwright words
 
 | Word | Meaning |
