@@ -129,7 +129,17 @@ _Add anything that didn't fully click, with the lesson number._
 - Learned: a test can't be inside another test — error `Playwright Test did not expect test() to be called here` with file:line (`todo.spec.ts:60`) shows where to look
 - ✅ CI badge + "what's done so far" section in README (`403604d`). Lesson: VS Code can save an old copy over a newer file → check `git status` lists the files you expect before committing
 - **Career decision (2026-12-02):** QA automation as the main path (faster route to a job, already halfway) **plus a small AI project alongside**, building on the YOLOv8 thesis — AI testing / model evaluation is the bridge between the two
-- **Next:** CV (add CI/CD + Page Object Model) and start applying; then Lesson 4/7 (debugging with traces, login)
+- CV updated with Page Object Model, hooks and CI with GitHub Actions (location + LinkedIn questions still open)
+
+### Session 9 — 2026-12-02 — Lesson 4: debugging with the HTML report
+- Ran headless: `npx playwright test` → 24 runs (8 tests × chromium, firefox, webkit), 6 workers, all passed
+- Opened the report: `npx playwright show-report`; ran one browser with `--project=chromium`
+- Broke a check on purpose (`'5 items left'`) → read the report error: `expect(locator).toBeVisible() failed`, `Timeout: 5000ms`, `element(s) not found`, line 16 → fixed back
+- Learned: headless vs `--ui` vs `--headed`; the report is the same artifact CI saves; 3 questions for any error — what was expected, what happened, which line; then: is the test wrong or the app?
+- Learned `git add -A` (adds all changes from any folder; `git add .` missed `../PROGRESS.md` from `playwright/`)
+- ✅ Lesson 4 part 2 — traces: `npx playwright test --project=chromium --trace on` → report → Traces → Trace Viewer (step snapshots, Before/After, real locators behind page-object calls; a trace is a .zip). Config already has `trace: 'on-first-retry'` for CI
+- The 3 debugging tools: UI mode (writing), HTML report (what failed), Trace Viewer (why it failed, especially on CI)
+- **Next:** finish CV (2 questions) and apply; pick the side AI project (thesis demo suggested); Lesson 7: login and sessions
 
 ## Quiz & challenge log
 

@@ -23,16 +23,25 @@ cd ..                                                   # go up one folder
 | `npx playwright test` | Runs all tests, results in the terminal |
 | `npx playwright test todo` | Runs only files with "todo" in the name |
 | `npx playwright show-report` | Opens the report of the last run |
+| `npx playwright test --project=chromium` | Runs in one browser only (faster) |
+| `npx playwright test --headed` | Shows the real browsers while running |
+
+8 tests × 3 browsers (chromium, firefox, webkit) = 24 runs. With no `--ui`, tests run **headless** (no window), just like on CI.
 
 ## Save to GitHub (daily routine)
 
+Works from **any folder** in the project (even `playwright`):
+
 ```bash
-cd "/c/zahin/Ai QA/qa-automation-learning"
 git status                      # what changed? (red = changed, not added)
-git add .                       # add everything (green = ready)
+git add -A                      # add ALL changes in the whole project (green = ready)
 git commit -m "type: message"   # save a snapshot
-git push                        # upload to GitHub
+git push                        # upload to GitHub → CI runs the tests
 ```
+
+`git add .` only adds the current folder and below — from `playwright` it misses `PROGRESS.md` (shown as `../PROGRESS.md`). Use `git add -A`.
+
+Before committing, check `git status` lists the files you expect. If one is missing, VS Code may have saved an old copy over it.
 
 Pushed? `git status` says `up to date with 'origin/main'` and `working tree clean`.
 
