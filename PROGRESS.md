@@ -155,6 +155,22 @@ _Add anything that didn't fully click, with the lesson number._
 - The 3 debugging tools: UI mode (writing), HTML report (what failed), Trace Viewer (why it failed, especially on CI)
 - **Next:** finish CV (2 questions) and apply; pick the side AI project (thesis demo suggested); Lesson 7: login and sessions
 
+### Session 10 — 2026-12-03 — Lesson 7: Login (Day 1 of the plan)
+- New practice app: Swag Labs (saucedemo.com). Tested 4 logins by hand first (valid, wrong password, locked user, empty username)
+- ✅ `playwright/pages/login-page.ts` — `LoginPage` with `goto()` and `login(username, password)`; error box `[data-test="error"]`
+- ✅ `playwright/tests/login.spec.ts` — 4 tests, all pass: valid login, wrong password, locked user, empty username (written by her)
+- Learned: `expect(page).toHaveURL(/inventory/)` (regex = "contains"), `.toContainText()`, `.not.toHaveURL()`; `{ page }` is only needed when the test code itself uses `page`; a red wavy line = TypeScript found a problem before running
+- CI run #10 green with Todo + login tests
+
+### Session 11 — 2026-12-03 — Lesson 7: Sessions (Day 2 of the plan)
+- Problem: every shop test would log in again (slow, repeated). Solution: log in once, save the session, reuse it
+- ✅ `tests/auth.setup.ts` logs in once and saves cookies with `page.context().storageState({ path: '.auth/user.json' })`
+- ✅ `playwright.config.ts`: a `setup` project (`testMatch: /.*\.setup\.ts/`) that every browser project depends on (`dependencies: ['setup']`)
+- ✅ `tests/inventory.spec.ts` with `test.use({ storageState: '.auth/user.json' })` — 2 tests start already logged in: products page, add a backpack to the cart (`toHaveText('1')` on the cart badge). 3 passed
+- ✅ Refactored to POM so every app is tested the same way: `pages/inventory-page.ts` (`InventoryPage`: `goto()`, `addToCart(product)`, `title`, `cartBadge`), page opened once in `beforeEach`
+- Learned: cookie = "you're logged in" note for one website; `.auth/` holds a real login cookie, so `.gitignore` keeps it off GitHub; JSON (data programs write) vs YAML (settings people write); `data-test` locators pick one of many identical buttons
+- **Next (Day 3):** API testing with the `request` fixture
+
 ## Quiz & challenge log
 
 | Lesson | Result | Notes |
