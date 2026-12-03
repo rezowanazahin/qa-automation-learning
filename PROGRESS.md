@@ -19,6 +19,20 @@ Lesson 1 notes are already written and wait until the Starter Track is done.
 
 - [x] L0 Foundations — files created; **git init / first push and quiz still outstanding**
 
+## Plan: finish Project 1 (Playwright) — Dec 3 to Dec 9, 2026
+
+| Day | Lesson | Practice app |
+|---|---|---|
+| Thu Dec 3 | L7 Login: login page object + login tests (valid, wrong password, locked user) | saucedemo.com |
+| Fri Dec 4 | L7 Sessions: log in once, reuse with `storageState` | saucedemo.com |
+| Sat Dec 5 | L8 API testing: `request` fixture, GET / POST, check status and JSON | public test API |
+| Sun Dec 6 | L9 Network mocking: `page.route`, fake API responses and errors | demo.playwright.dev/api-mocking |
+| Mon Dec 7 | L10 Screenshots and visual comparison (`toHaveScreenshot`) | TodoMVC |
+| Tue Dec 8 | L11 Parallel runs, retries, flaky tests, tags (`@smoke`) | all tests |
+| Wed Dec 9 | Polish: `playwright/README.md`, remove example tests, final CI run; finish CV and apply | — |
+
+About 1 to 1.5 hours a day. If unwell, skip a day: the plan just moves.
+
 ## Pending
 
 ### Phase 1 — Playwright
