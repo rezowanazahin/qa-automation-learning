@@ -14,7 +14,7 @@ test('get one todo from the API', async ({ request }) => {
   expect(todo.completed).toBe(false);
 });
 
-test('get todo number 2 from the API', async ({ request }) => {
+test('get todo number 2 from the API(the test makes sure the API returns the right item with the right data.)', async ({ request }) => {
   const response = await request.get('https://jsonplaceholder.typicode.com/todos/2');   // ⬅️ todo 2
 
   expect(response.status()).toBe(200);                                                  // ⬅️ 200 = found it
