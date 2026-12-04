@@ -98,6 +98,33 @@ await expect(page.getByRole('listitem').filter({ hasText: 'TEXT' }).getByRole('c
 
 Every action = **find something (locator) + do something (action)**.
 
+## API test pattern (no browser)
+
+```ts
+test('NAME OF TEST', async ({ request }) => {
+  const response = await request.get('ADDRESS');   // 1. ASK the API
+
+  expect(response.status()).toBe(200);             // 2. CHECK it said OK
+
+  const data = await response.json();             // 3. READ the JSON answer
+  expect(data.SOMETHING).toBe(EXPECTED);           //    and CHECK a value
+});
+```
+
+| Status | Meaning |
+|---|---|
+| 200 | OK, here's the data |
+| 201 | Created (after sending new data) |
+| 404 | Not found |
+
+## Saved login (sessions)
+
+```ts
+test.use({ storageState: '.auth/user.json' });   // every test in the file starts logged in
+```
+
+`auth.setup.ts` logs in once and saves the session; the config runs `setup` before the browsers. `.auth/` is secret and stays off GitHub.
+
 ## QA words
 
 | Word | Meaning |
