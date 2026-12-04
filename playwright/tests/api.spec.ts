@@ -13,3 +13,13 @@ test('get one todo from the API', async ({ request }) => {
   expect(todo.title).toBe('delectus aut autem');
   expect(todo.completed).toBe(false);
 });
+
+test('get todo number 2 from the API', async ({ request }) => {
+  const response = await request.get('https://jsonplaceholder.typicode.com/todos/2');   // ⬅️ todo 2
+
+  expect(response.status()).toBe(200);                                                  // ⬅️ 200 = found it
+
+  const todo = await response.json();
+  expect(todo.id).toBe(2);                                                              // ⬅️ id from the browser
+  expect(todo.title).toBe('quis ut nam facilis et officia qui');                        // ⬅️ title from the browser
+});
