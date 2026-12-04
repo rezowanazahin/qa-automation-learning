@@ -42,4 +42,5 @@ test('create a new todo with the API', async ({ request }) => {
 
 test('asking for a todo that does not exist returns 404', async ({ request }) => {
   const response = await request.get('https://jsonplaceholder.typicode.com/todos/9999');
+  expect(response.status()).toBe(404);
 });
