@@ -169,7 +169,15 @@ _Add anything that didn't fully click, with the lesson number._
 - ✅ `tests/inventory.spec.ts` with `test.use({ storageState: '.auth/user.json' })` — 2 tests start already logged in: products page, add a backpack to the cart (`toHaveText('1')` on the cart badge). 3 passed
 - ✅ Refactored to POM so every app is tested the same way: `pages/inventory-page.ts` (`InventoryPage`: `goto()`, `addToCart(product)`, `title`, `cartBadge`), page opened once in `beforeEach`
 - Learned: cookie = "you're logged in" note for one website; `.auth/` holds a real login cookie, so `.gitignore` keeps it off GitHub; JSON (data programs write) vs YAML (settings people write); `data-test` locators pick one of many identical buttons
-- **Next (Day 3):** API testing with the `request` fixture
+- CI run #11 green: setup + Todo + login + inventory tests in 3 browsers
+
+### Session 12 — 2026-12-03 (late) — Lesson 8: API testing, part 1
+- Learned: API = a messenger between programs (request → response), like the kitchen's order window behind a restaurant; API testing checks the data without the UI, and is very fast
+- ✅ `tests/api.spec.ts` — first API test against JSONPlaceholder: `request.get('/todos/1')` → `response.status()` is 200 → `response.json()` has the right `id`, `title`, `completed`. Passes
+- Learned: `{ request }` instead of `{ page }`; no page object for APIs (there is no page); plain values use `expect(...).toBe(...)` with no `await`
+- 2026-12-04: ✅ wrote "get todo number 2" herself (opened the URL by hand first, then turned what she saw into checks); ✅ POST test "create a new todo with the API" (`request.post` with `data`, expects 201, checks the title came back). 4 passed
+- Learned: GET = look at something that exists, POST = create something new (the API gives the unique id); status groups 2xx / 4xx / 5xx; saving a test saves the instructions, not the result, so every run re-checks everything (regression)
+- **Next:** her 404 test (`/todos/99999` → 404); then Day 4: network mocking
 
 ## Quiz & challenge log
 

@@ -111,11 +111,31 @@ test('NAME OF TEST', async ({ request }) => {
 });
 ```
 
+Send new data (POST):
+
+```ts
+const response = await request.post('ADDRESS', {
+  data: { title: 'buy milk', completed: false },   // what you send
+});
+expect(response.status()).toBe(201);              // created
+```
+
+| Method | Meaning | Success |
+|---|---|---|
+| GET | Ask for something that exists | 200 |
+| POST | Create something new (the API gives it a unique id) | 201 |
+| PUT / PATCH | Change something | 200 |
+| DELETE | Remove something | 200 or 204 |
+
 | Status | Meaning |
 |---|---|
-| 200 | OK, here's the data |
-| 201 | Created (after sending new data) |
-| 404 | Not found |
+| 2xx 👍 | Success — 200 OK (found), 201 Created |
+| 4xx 🙋‍♀️ | Your request was wrong — 400 bad request, 401 not logged in, 403 not allowed, 404 not found |
+| 5xx 💥 | The server broke — 500 server error |
+
+In a todo, `completed: false` = not done yet, `true` = done. Whether it **exists** is the status code (200 vs 404).
+
+The practice API (jsonplaceholder.typicode.com) is fake: it answers POST with 201 but doesn't really save. Real APIs do.
 
 ## Saved login (sessions)
 
