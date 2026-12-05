@@ -145,6 +145,19 @@ test.use({ storageState: '.auth/user.json' });   // every test in the file start
 
 `auth.setup.ts` logs in once and saves the session; the config runs `setup` before the browsers. `.auth/` is secret and stays off GitHub.
 
+## Network mocking (fake API answers)
+
+```ts
+await page.route('*/**/api/v1/fruits', async (route) => {   // catch the website's question
+  await route.fulfill({ json: [{ name: 'Durian', id: 99 }] }); // answer with fake data
+});
+await fruitPage.goto();                                        // open AFTER setting the route
+```
+
+- `json: []` = an empty list; the fake data only exists in the test's browser
+- Send something the real server never sends (Durian), so the check can fail
+- `request` = test the API itself · `page` + `route` = test the website with fake data
+
 ## QA words
 
 | Word | Meaning |

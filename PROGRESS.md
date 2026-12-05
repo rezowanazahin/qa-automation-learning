@@ -33,6 +33,8 @@ Lesson 1 notes are already written and wait until the Starter Track is done.
 
 About 1 to 1.5 hours a day. If unwell, skip a day: the plan just moves.
 
+**Status on Dec 5:** ahead of plan. Login, sessions, API testing and network mocking are all done (CI run #21 green). Next: L10 Screenshots.
+
 ## Pending
 
 ### Phase 1 — Playwright
@@ -178,6 +180,21 @@ _Add anything that didn't fully click, with the lesson number._
 - 2026-12-04: ✅ wrote "get todo number 2" herself (opened the URL by hand first, then turned what she saw into checks); ✅ POST test "create a new todo with the API" (`request.post` with `data`, expects 201, checks the title came back). 4 passed
 - Learned: GET = look at something that exists, POST = create something new (the API gives the unique id); status groups 2xx / 4xx / 5xx; saving a test saves the instructions, not the result, so every run re-checks everything (regression)
 - **Next:** her 404 test (`/todos/99999` → 404); then Day 4: network mocking
+
+### Session 13 — 2026-12-04 — Lesson 8: API testing, part 2
+- ✅ 404 test: `request.get('/todos/9999')` → `toBe(404)` (a negative test: checks errors are handled). 4 API tests pass; CI run #19 green
+- Fixed herself: an unclosed quote ("Unterminated string", line 44) and a test with no `expect` (a test without a check proves nothing)
+- Learned: `git restore docs/cheat-sheet.md` brings back a deleted file; removed the duplicate `cheat-sheet-1.md` (run #17)
+- Learned: the run count = tests + the setup step (`dependencies: ['setup']` runs it before every browser project, even when a filter like `api` picks one file); tests run from `playwright/`, Git from the main folder; Chromium = the open base of Chrome and Edge
+- Learned: JSONPlaceholder is a real server with practice data; the API carries data and the website shows it (frontend vs backend)
+
+### Session 14 — 2026-12-04 / 2026-12-05 — Lesson 9: Network mocking (Day 4 of the plan)
+- Problem: the real server decides the data, so you can't safely test an empty list, a server error or new data. Mocking: the test answers for the server, only inside the test's browser; real users never see it
+- ✅ `pages/fruit-page.ts` — `FruitPage` with `goto()` and `fruit(name)`
+- ✅ `tests/mocking.spec.ts` — 2 tests: fake list with Durian (shown, Tomato gone) and an empty list `[]` (no real fruits shown). CI runs #20, #21 green
+- Learned: `page.route('*/**/api/v1/fruits', ...)` catches the website's request and `route.fulfill({ json: ... })` answers it; set the route before `goto()`; send data the real server never sends (Durian, not Strawberry) so the check can fail; `request` = test the API itself, `page` + `route` = test the website with fake data
+- Learned: page files go in `pages/` (`-page.ts`), tests in `tests/` (`.spec.ts`); "Cannot find module" usually means a wrong folder or name; browsers close after each test; headless = no window (faster, and CI has no screen); watch with `--headed` or `--ui`
+- **Next:** Day 5, L10 Screenshots (`toHaveScreenshot`)
 
 ## Quiz & challenge log
 
