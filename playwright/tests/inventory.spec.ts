@@ -16,8 +16,9 @@ test('logged-in user goes straight to the products page', async () => {
   await expect(inventoryPage.title).toBeVisible();
 });
 
-test('add a backpack to the cart', async () => {
+test('add a backpack to the cart', { tag: '@smoke' }, async () => {
   await inventoryPage.addToCart('sauce-labs-backpack');
 
   await expect(inventoryPage.cartBadge).toHaveText('1');
 });
+

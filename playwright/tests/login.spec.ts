@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   await loginPage.goto();
 });
 
-test('valid user can log in', async ({ page }) => {
+test('valid user can log in', { tag: '@smoke' }, async ({ page }) => {
   await loginPage.login('standard_user', 'secret_sauce');
 
   await expect(page).toHaveURL(/inventory/);
